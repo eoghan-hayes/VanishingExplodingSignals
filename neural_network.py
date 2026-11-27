@@ -1,5 +1,6 @@
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 class NeuralNetwork(nn.Module):
     """
@@ -83,3 +84,24 @@ class NeuralNetwork(nn.Module):
         self.z.append(out)
         self.h.append(out)
         return out
+
+    def measure(self, x, y):
+        """Per-layer quantities from one forward/backward pass.
+
+        Returns a dict of lists; entry l-1 is layer l (the last is the output layer).
+            z     : z^(l), pre-activations                       (B, n_l)
+            h     : h^(l) = φ(z^(l)), activations                (B, n_l)
+            q     : q_l = (1/n_l) Σ_j (h_j^(l))², per sample     (B,)
+            delta : δ^(l) = ∂ℓ/∂h^(l), per sample                (B, n_l)
+        """
+        self.zero_grad()
+        with torch.enable_grad():
+            F.cross_entropy(self(x), y, reduction="sum").backward()
+        h = [hl.detach() for hl in self.h]
+        return dict(
+            z=[z.detach() for z in self.z],
+            h=h,
+            q=[(hl ** 2).mean(1) for hl in h],
+            delta=[hl.grad for hl in self.h],
+        )
+        
