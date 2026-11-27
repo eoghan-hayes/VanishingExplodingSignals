@@ -65,16 +65,21 @@ class NeuralNetwork(nn.Module):
                 bias_init(layer.bias)
      
     def forward(self, x):
-        self.z = [] # Reset stored pre-activations          
-        self.h = [] # Reset stored activations          
-        h = x.flatten(1) # h(0) = x
+        self.z, self.h = [], []
+        h = x.flatten(1)                 
 
-        # Recursion over the networks hidden layers
         for layer in self.layers:
-            z = layer(h)
-            h = self.activation(layer(h))
+            z = layer(h)         
+            h = self.activation(z)           
             if h.requires_grad:
-                h.retain_grad() # Allow measurement of gradients
+                z.retain_grad()
+                h.retain_grad()
             self.z.append(z)
             self.h.append(h)
-        return self.out(h)
+
+        out = self.out(h)                 
+        if out.requires_grad:
+            out.retain_grad()
+        self.z.append(out)
+        self.h.append(out)
+        return out
