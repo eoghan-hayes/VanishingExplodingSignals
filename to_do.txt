@@ -1,5 +1,4 @@
 To Do List:
     - Build safeguards into NeuralNetwork for error handling
-    - Build framework for statistical analysis of activation
-      and gradient values
-    - Create container for all experiments we would like to run
+    - Complete training to show the effect of initialisation on training
+    

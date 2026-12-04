@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+import math
 
 class NeuralNetwork(nn.Module):
     """
@@ -104,4 +105,11 @@ class NeuralNetwork(nn.Module):
             q=[(hl ** 2).mean(1) for hl in h],
             delta=[hl.grad for hl in self.h],
         )
+
+    @staticmethod
+    def gaussian_init(c):
+        def init(w):
+                n_in = w.shape[1]
+                nn.init.normal_(w, mean=0.0, std=math.sqrt(c / n_in))
+        return init
         
