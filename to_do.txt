@@ -1,4 +1,0 @@
-To Do List:
-    - Build safeguards into NeuralNetwork for error handling
-    - Complete training to show the effect of initialisation on training
-    
