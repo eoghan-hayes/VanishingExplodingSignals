@@ -54,11 +54,6 @@ def train(act, c, depth, width, lr, epochs, bs, seed=0):
             idx = perm[i:i + bs]
             loss = F.cross_entropy(net(x_train[idx]), y_train[idx])
 
-            # Check for divergence of losses -> return accuracies of completed epochs
-            if not torch.isfinite(loss):                
-                print("  diverged")
-                return accs
-
             # Parameter update
             opt.zero_grad()
             loss.backward()
