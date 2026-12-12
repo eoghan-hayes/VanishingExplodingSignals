@@ -5,6 +5,7 @@ import torch.nn.functional as F
 from torchvision import datasets
 from src.neural_network import NeuralNetwork
 import numpy as np
+import sys
 
 # Hardware configuration
 device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
@@ -64,8 +65,12 @@ def train(act, c, depth, width, lr, epochs, bs, seed=0):
         print(f"  epoch {epoch + 1}: test acc {accs[-1]:.3f}")
     return accs
 
+# Learning rates specified during execution
+lr = float(sys.argv[1])
+
 # Experiment configurations
-defaults = dict(act="tanh", c=1.0, depth=100, width=256, lr=1e-3, epochs=5, bs=128, seed=0)
+defaults = dict(act="tanh", c=1.0, depth=100, width=256, lr=lr, epochs=5, bs=128, seed=1)
+fname = f"results_lr{lr:g}.json" 
 
 # Test more values closer to c*
 def c_grid(lo, hi, c_star, coarse=0.2, fine=0.05, half_width=0.4):
@@ -82,14 +87,14 @@ configs = [dict(act=a, c=c, depth=L) for a, cs in gains.items() for c in cs for 
 
 # Run the training loop on the configurations and store the results in a JSON file
 import os
-results = json.load(open("results.json")) if os.path.exists("results.json") else []
+results = json.load(open(fname)) if os.path.exists(fname) else []     
 done = [{k: r[k] for k in defaults} for r in results]
 
 for k, cfg in enumerate(configs, 1):
     cfg = {**defaults, **cfg}
     if cfg in done:
         continue
-    print(f"[{k}/{len(configs)}] {cfg}")
+    print(f"[{k}/{len(configs)}] {cfg}", flush=True)                  
     results.append({**cfg, "test_acc": train(**cfg)})
-    with open("results.json", "w") as f:
+    with open(fname, "w") as f:                                       
         json.dump(results, f, indent=1)
