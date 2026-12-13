@@ -1,7 +1,6 @@
-torch>=2.0
-torchvision>=0.15
-numpy>=1.24
-pandas>=2.0
-scipy>=1.10
-matplotlib>=3.7      # legend(loc="outside ...") needs 3.7
-ipykernel            # to run the notebooks
+torch
+torchvision
+numpy
+pandas
+matplotlib
+ipykernel  # to run the notebooks in VS Code / Jupyter

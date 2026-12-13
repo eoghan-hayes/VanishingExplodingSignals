@@ -1,31 +1,42 @@
 # Vanishing and Exploding Signals
 
-Group Project of Francisco Pereira, Stavros Dritsas, Eoghan Hayes, Aditya Ashwin Patil
+Investigation into the problem of vanishing and exploding signals and gradients in fully-connected deep neural networks.
 
 ## Repository structure
 
 ```
 VanishingExplodingSignals/
 ├── figures/
-│   ├── signal_{tanh,relu}.pdf        # activation variance vs depth
-│   ├── blame_{tanh,relu}.pdf         # gradient variance vs depth
-│   └── phase_{tanh,relu}.pdf         # test accuracy over (c, depth) with trainability boundary
+│   ├── blame_relu.pdf                # gradient variance vs depth for ReLU
+│   ├── blame_tanh.pdf                # gradient variance vs depth for tanh
+│   ├── phase_lr0.001_epochs.pdf      # test accuracy over (c, depth)
+│   ├── settle_tanh.pdf               # settled values for tanh
+│   ├── signal_relu.pdf               # signal variance vs depth for ReLU
+│   └── signal_tanh.pdf               # signal variance vs depth for tanh
 ├── notebooks/
 │   ├── propagation_results.ipynb     # signal and blame propagation at initialisation
 │   └── training_results.ipynb        # analysis of the training experiment
 ├── results/
-│   └── results.json                  # output of the training experiment
+│   └── results.json                  # compiled output of the training experiment
 ├── src/
 │   ├── neural_network.py             # NeuralNetwork: customisable neural network interface
-│   └── train.py                      # MNIST training loop over activation, depths and gains
+│   └── train.py                      # MNIST training loop over grids
 ├── .gitignore
 ├── README.md
 └── requirements.txt                  # Python dependencies
 ```
 
-## Usage 
+## Recreating Results 
 
-Run the training file from the root folder: `python src/train.py`
+To run the training file from the root folder with a specified seed: `python -m src.train --seed 0`
+
+## Authors
+
+Francisco Pereira, Eoghan Hayes, Stavros Dritsas, Aditya Ashwin Patil
+
+## Use of AI Tools
+
+We used Claude (Opus~5.5, Anthropic) to assist with formatting of docstrings for our code and to help with the creation of some of the plots that we present. 
 
 ## References
 
